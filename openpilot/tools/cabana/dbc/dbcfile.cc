@@ -102,6 +102,7 @@ cabana::Signal *DBCFile::signal(uint32_t address, const std::string &name) {
 void DBCFile::parse(const std::string &content) {
   msgs.clear();
   header.clear();
+  footer.clear();
   std::istringstream input(content);
   std::string raw_line;
   cabana::Msg *current_msg = nullptr;
@@ -144,6 +145,7 @@ void DBCFile::parse(const std::string &content) {
     }
     if (seen) seen_first = true;
     else if (!seen_first) header += raw_line + "\n";
+    else if (!line.empty()) footer += raw_line + "\n";
   }
   for (auto &[_, message] : msgs) message.update();
 }
@@ -267,5 +269,5 @@ std::string DBCFile::generateDBC() {
     }
     dbc_string += "\n";
   }
-  return header + dbc_string + comment + val_desc;
+  return header + dbc_string + comment + val_desc + footer;
 }

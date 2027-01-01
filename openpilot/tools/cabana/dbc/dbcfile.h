@@ -39,6 +39,7 @@ private:
   void parseVAL(const std::string &line);
 
   std::string header;
+  std::string footer;  // statements cabana doesn't parse, kept when saving
   std::map<uint32_t, cabana::Msg> msgs;
   std::string name_;
 };

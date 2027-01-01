@@ -91,6 +91,20 @@ CM_ SG_ 160 signal_1 "signal comment";
   REQUIRE(dbc.generateDBC() == content);
 }
 
+void test_preserve_unparsed_statements() {
+  std::string content = R"(BO_ 160 message_1: 8 EON
+ SG_ signal_1 : 0|12@1+ (1,0) [0|4095] "unit" XXX
+
+CM_ SG_ 160 signal_1 "signal comment";
+VAL_ 160 signal_1 0 "off" 1 "on";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 160 100;
+)";
+  DBCFile dbc("", content);
+  REQUIRE(dbc.generateDBC() == content);
+}
+
 void test_escaped_quotes() {
   std::string content = R"(BO_ 160 message_1: 8 EON
  SG_ signal_1 : 0|12@1+ (1,0) [0|4095] "unit" XXX
@@ -446,6 +460,7 @@ void test_cabana_core() {
   test_generate_dbc();
   test_comment_order();
   test_preserve_original_header();
+  test_preserve_unparsed_statements();
   test_escaped_quotes();
   test_parse_dbc();
   test_parse_opendbc();
